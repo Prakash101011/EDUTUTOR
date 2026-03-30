@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edututor AI | Ultimate Learn Mode</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Outfit', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+    h1 { font-family: 'Fredoka', sans-serif; }
+
+    /* Animated Gradient Background Mesh */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      z-index: -2;
+      background: 
+        radial-gradient(circle at 10% 10%, #dbeafe 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, #ede9fe 0%, transparent 35%),
+        radial-gradient(circle at 50% 50%, #fdf2f8 0%, transparent 50%),
+        radial-gradient(circle at 10% 90%, #fae8ff 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, #d1fae5 0%, transparent 35%);
+      animation: meshFlow 40s linear infinite alternate;
+    }
+    @keyframes meshFlow {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(-10%, -10%) rotate(10deg); }
+    }
+
+    /* Glassmorphism Card with pulsing glow */
+    .glass-active {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.1), 0 0 60px 10px rgba(139, 92, 246, 0.05);
+      transition: box-shadow 0.3s ease;
+    }
+    .glass-active:hover {
+       box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.15), 0 0 80px 20px rgba(139, 92, 246, 0.1);
+    }
+
+    /* Animations & Particles */
+    @keyframes slideInUp {
+      from { transform: translateY(20px) opacity: 0; }
+      to { transform: translateY(0) opacity: 1; }
+    }
+    .question-anim { animation: slideInUp 0.5s ease-out; }
+
+    @keyframes particle-out {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+    }
+    .particle {
+      position: absolute;
+      top: 50%; left: 50%;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: particle-out 0.8s ease-out forwards;
+      z-index: 10;
+    }
+
+    @keyframes shake-haptic {
+      10%, 90% { transform: translate3d(-1px, 0, 0); }
+      20%, 80% { transform: translate3d(2px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+      40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+    .btn-submit-hover:hover { animation: shake-haptic 0.82s cubic-bezier(.36,.07,.19,.97) both; }
+    .btn-submit-active:active { animation: shake-haptic 0.4s ease-out both; }
+
+    @keyframes pulse-light-green {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      70% { box-shadow: 0 0 20px 10px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    @keyframes pulse-light-red {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+      70% { box-shadow: 0 0 20px 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .feedback-correct { animation: pulse-light-green 1s infinite; }
+    .feedback-wrong { animation: pulse-light-red 1s infinite; }
+    
+  </style>
+</head>
+
+<body class="min-h-screen relative flex items-center justify-center p-6">
+
+  <div class="w-full max-w-xl glass-active rounded-[3rem] p-10 md:p-14 relative z-0 transition-transform hover:scale-[1.01] duration-500">
+    
+    <div class="flex justify-between items-center mb-10">
+      <div>
+        <h1 class="text-3xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+          Edututor AI
+        </h1>
+        <p class="text-slate-500 font-medium tracking-tight">Level Up Your Knowledge!</p>
+      </div>
+      <div class="relative group">
+        <div class="absolute -inset-0.5 bg-gradient-to-r from-pink-500 to-yellow-500 rounded-full blur opacity-50 group-hover:opacity-100 transition duration-300"></div>
+        <div class="relative bg-white px-5 py-2 rounded-full flex items-center gap-3 border border-pink-100 cursor-help">
+          <span class="text-2xl animate-pulse">🔥</span>
+          <span class="font-bold text-slate-800 tracking-tight">1 Day Goal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-10 relative">
+      <label class="block text-[11px] font-extrabold text-slate-400 uppercase tracking-widest mb-3 ml-2">Choose your Next Quest</label>
+      <div class="relative group">
+        <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl blur-lg opacity-10 group-hover:opacity-30 transition-opacity"></div>
+        <select id="subject" class="w-full relative p-5 bg-white/60 border-2 border-slate-100 focus:border-indigo-400 rounded-2xl outline-none transition-all cursor-pointer text-slate-800 font-bold appearance-none shadow-sm text-lg">
+          <option>Mathematics</option>
+          <option>Physics</option>
+          <option>Chemistry</option>
+          <option>Biology</option>
+          <option>English</option>
+          <option>Computer Science</option>
+        </select>
+        <div class="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-indigo-500 group-hover:scale-125 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M19 9l-7 7-7-7"></path></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <button onclick="generateQuestion()" class="w-full relative group bg-indigo-600 text-white font-extrabold py-4 rounded-2xl hover:bg-indigo-700 active:scale-95 transition-all shadow-lg shadow-indigo-300 overflow-hidden flex items-center justify-center gap-2">
+        <span class="relative z-10 text-lg group-hover:animate-ping">✨</span>
+        <span class="relative z-10 text-lg tracking-wide">Generate Challenge!</span>
+        <div class="absolute -inset-full group-hover:inset-0 bg-gradient-to-r from-indigo-400 via-transparent to-indigo-400 transition-all duration-700 opacity-20"></div>
+      </button>
+
+      <div id="question-box" class="min-h-[140px] flex items-center justify-center bg-slate-900 rounded-[2.5rem] p-10 text-center shadow-xl shadow-slate-300 relative overflow-hidden transition-all duration-500">
+        <p id="question" class="text-white text-3xl font-semibold leading-snug tracking-tight">Select a subject & hit generate!</p>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+      </div>
+
+      <div class="relative group" id="answer-container">
+        <div class="absolute -inset-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-3xl blur-md opacity-0 group-hover:opacity-10 transition-opacity"></div>
+        <input type="text" id="answer" placeholder="Type answer..."
+          class="w-full relative p-6 bg-white border-2 border-slate-100 rounded-3xl focus:border-purple-400 outline-none transition-all text-center text-3xl font-bold shadow-inner placeholder:text-slate-300 tracking-tight">
+      </div>
+
+      <button onclick="checkAnswer()" class="w-full bg-slate-950 text-white font-black py-6 rounded-3xl active:scale-95 transition-all shadow-xl shadow-slate-400 tracking-wider text-xl uppercase btn-submit-hover btn-submit-active relative group">
+        Verify My Answer!
+        <span class="absolute right-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity">✅</span>
+      </button>
+
+      <div id="result-container" class="min-h-[80px] flex items-center justify-center text-center px-6 rounded-2xl transition-all">
+        <p id="result" class="text-xl font-extrabold transition-all duration-300"></p>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-slate-200 flex justify-between items-center text-[12px] font-bold text-slate-400 uppercase tracking-wider">
+        <span>Student Level 01</span>
+        <div class="flex gap-1.5">
+            <div class="w-3 h-3 rounded-full bg-indigo-500 animate-pulse"></div>
+            <div class="w-3 h-3 rounded-full bg-slate-200"></div>
+            <div class="w-3 h-3 rounded-full bg-slate-200"></div>
+        </div>
+        <span>XP: 0 / 100</span>
+    </div>
+
+  </div>
+
+  <script>
+    let correctAnswer = "";
+
+    const questionBank = {
+      Mathematics: [
+        {q:"5 + 3",a:"8"},{q:"10 - 4",a:"6"},{q:"2 x 6",a:"12"},{q:"9 / 3",a:"3"},{q:"7 + 8",a:"15"},
+        {q:"12 - 5",a:"7"},{q:"3 x 3",a:"9"},{q:"15 / 5",a:"3"},{q:"6 + 6",a:"12"},{q:"20 - 10",a:"10"}
+      ],
+      Physics: [
+        {q:"Unit of force?",a:"newton"},{q:"Force meaning?",a:"push or pull"},{q:"Gravity pulls?",a:"objects"},
+        {q:"Energy unit?",a:"joule"},{q:"Speed formula?",a:"distance/time"},{q:"Light speed fast?",a:"yes"},
+        {q:"Earth shape?",a:"sphere"},{q:"Sun is?",a:"star"},{q:"Moon is?",a:"satellite"},{q:"Heat is?",a:"energy"}
+      ],
+      Chemistry: [
+        {q:"H2O is?",a:"water"},{q:"NaCl is?",a:"salt"},{q:"Oxygen symbol?",a:"o"},
+        {q:"Hydrogen symbol?",a:"h"},{q:"pH scale max?",a:"14"},{q:"Acid taste?",a:"sour"},
+        {q:"Base taste?",a:"bitter"},{q:"CO2 is?",a:"gas"},{q:"Atom is?",a:"smallest unit"},{q:"Matter is?",a:"anything"}
+      ],
+      Biology: [
+        {q:"Plant food process?",a:"photosynthesis"},{q:"Heart pumps?",a:"blood"},{q:"Brain controls?",a:"body"},
+        {q:"Human cells?",a:"many"},{q:"Plants need?",a:"sunlight"},{q:"Roots absorb?",a:"water"},
+        {q:"Blood color?",a:"red"},{q:"Lungs used for?",a:"breathing"},{q:"Animals eat?",a:"food"},{q:"Life study?",a:"biology"}
+      ],
+      English: [
+        {q:"Plural of child",a:"children"},{q:"Verb means?",a:"action"},{q:"Noun means?",a:"name"},
+        {q:"Adjective means?",a:"describe"},{q:"Past of go",a:"went"},{q:"Opposite of big",a:"small"},
+        {q:"Sentence ends with",a:"full stop"},{q:"I am is",a:"present"},{q:"We use a/an",a:"article"},{q:"Synonym of fast",a:"quick"}
+      ],
+      "Computer Science": [
+        {q:"CPU full form",a:"central processing unit"},{q:"Keyboard is",a:"input"},{q:"Monitor is",a:"output"},
+        {q:"Mouse used for",a:"click"},{q:"Internet is",a:"network"},{q:"Binary uses",a:"0 and 1"},
+        {q:"RAM is",a:"memory"},{q:"Software is",a:"program"},{q:"Hardware is",a:"physical"},{q:"AI means",a:"artificial intelligence"}
+      ]
+    };
+
+    function generateQuestion() {
+      // Transition out old question
+      const qText = document.getElementById("question");
+      const qBox = document.getElementById("question-box");
+      qText.classList.remove('question-anim');
+      
+      let subject = document.getElementById("subject").value;
+      let list = questionBank[subject];
+      let random = Math.floor(Math.random() * list.length);
+      let selected = list[random];
+
+      // Use a brief timeout to trigger the animation again
+      setTimeout(() => {
+        qText.innerText = selected.q;
+        qText.classList.add('question-anim');
+        correctAnswer = selected.a.toLowerCase();
+        
+        // Dynamic box feedback based on subject color (simplified indigo here)
+        qBox.style.boxShadow = "0 20px 60px -10px rgba(79, 70, 229, 0.4)";
+        setTimeout(()=> qBox.style.boxShadow = "", 600);
+      }, 50);
+
+      document.getElementById("result").innerText = "";
+      document.getElementById("result-container").className = "min-h-[80px] flex items-center justify-center text-center px-6 rounded-2xl transition-all";
+      document.getElementById("answer").value = "";
+      document.getElementById("answer").focus();
+    }
+
+    function checkAnswer() {
+      let userAnswer = document.getElementById("answer").value.toLowerCase().trim();
+      let resultContainer = document.getElementById("result-container");
+      let resultText = document.getElementById("result");
+
+      if (userAnswer === correctAnswer) {
+        resultText.innerHTML = "🏆 <span class='text-emerald-700'>Perfect! +10 XP</span>";
+        resultContainer.className = "min-h-[80px] flex items-center justify-center text-center px-6 rounded-2xl transition-all bg-emerald-50 feedback-correct";
+        
+        // Trigger Particle Blast
+        createParticles();
+      } else {
+        resultText.innerHTML = "❌ <span class='text-rose-700'>Try Again! Correct was: " + correctAnswer + "</span>";
+        resultContainer.className = "min-h-[80px] flex items-center justify-center text-center px-6 rounded-2xl transition-all bg-rose-50 feedback-wrong";
+      }
+    }
+
+    function createParticles() {
+      const colors = ['#10b981', '#fbbf24', '#3b82f6', '#ec4899'];
+      const container = document.getElementById('answer-container');
+      
+      for (let i = 0; i < 20; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.width = particle.style.height = `${Math.random() * 10 + 5}px`;
+        particle.style.setProperty('--x', `${(Math.random() - 0.5) * 300}px`);
+        particle.style.setProperty('--y', `${(Math.random() - 0.5) * 200 - 50}px`);
+        
+        container.appendChild(particle);
+        
+        // Remove after animation finishes
+        setTimeout(() => particle.remove(), 800);
+      }
+    }
+  </script>
+
+</body>
+</html>
